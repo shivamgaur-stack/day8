@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 36px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #9a9ab0;
+            margin-bottom: 28px;
+            font-weight: 500;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        #input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid #ebebf5;
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            color: #1a1a2e;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #f8f8ff;
+        }
+
+        #input::placeholder {
+            color: #b0b0c8;
+        }
+
+        #input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+            background: white;
+        }
+
+        #button-id {
+            padding: 14px 22px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.45);
+            white-space: nowrap;
+        }
+
+        #button-id:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.55);
+        }
+
+        #button-id:active {
+            transform: scale(0.97);
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #b0b0c8;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        #list-id {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        #list-id::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        #list-id::-webkit-scrollbar-track {
+            background: #f0f0f8;
+            border-radius: 4px;
+        }
+
+        #list-id::-webkit-scrollbar-thumb {
+            background: #c0c0e0;
+            border-radius: 4px;
+        }
+
+        #list-id li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 18px;
+            background: #f8f8ff;
+            border: 2px solid #ebebf5;
+            border-radius: 14px;
+            font-size: 15px;
+            color: #1a1a2e;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            animation: slideIn 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #list-id li::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #c0c0e0;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        #list-id li:hover {
+            border-color: #667eea;
+            background: #f0f0ff;
+            transform: translateX(4px);
+        }
+
+        #list-id li:hover::before {
+            border-color: #667eea;
+        }
+
+        #list-id li[style*="line-through"] {
+            background: #f0faf4;
+            border-color: #b0e0c0;
+            color: #9a9ab0;
+            opacity: 0.75;
+        }
+
+        #list-id li[style*="line-through"]::before {
+            background: linear-gradient(135deg, #43d68a, #2bb06a);
+            border-color: #43d68a;
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 32px 20px;
+            color: #b0b0c8;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .empty-state .icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✅ To Do List</h1>
+        <p class="subtitle">Click a task to mark it done</p>
+
+        <div class="input-row">
+            <input type="text" id="input" placeholder="Add a new task...">
+            <button id="button-id">+ ADD</button>
+        </div>
+
+        <div class="section-label">My Tasks</div>
+
+        <ul id="list-id">
+            <div class="empty-state" id="empty-state">
+                <div class="icon">📋</div>
+                No tasks yet. Add one above!
+            </div>
+        </ul>
+    </div>
+
+    <script>
+        const list   = document.querySelector("#list-id");
+        const input  = document.querySelector("#input");
+        const add    = document.querySelector("#button-id");
+        const empty  = document.querySelector("#empty-state");
+
+        function updateEmpty() {
+            const items = list.querySelectorAll("li");
+            empty.style.display = items.length === 0 ? "block" : "none";
+        }
+
+        add.addEventListener("click", function () {
+            const task = input.value.trim();
+            if (!task) return;
+
+            const li = document.createElement("li");
+            li.innerText = task;
+            list.appendChild(li);
+            input.value = "";
+            updateEmpty();
+            input.focus();
+        });
+
+        input.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") add.click();
+        });
+
+        list.addEventListener("click", function (e) {
+            if (e.target.tagName === "LI") {
+                e.target.style.textDecoration =
+                    e.target.style.textDecoration === "line-through" ? "" : "line-through";
+            }
+        });
+    </script>
+
+</body>
+</html>
